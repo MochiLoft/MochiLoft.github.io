@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>牙計支援</title>
+<link rel="icon" href="../assets/icon.png">
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;700&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+<style>
+  :root {
+    --bg: #FDFBF7;
+    --elev: #F3F0E9;
+    --label: #1C1A16;
+    --label2: rgba(28,26,22,0.62);
+    --label3: rgba(28,26,22,0.42);
+    --sep: rgba(28,26,22,0.12);
+    --accent: #427197;
+    --accent-deep: #26597D;
+    --accent-tint: rgba(66,113,151,0.10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #201D18;
+      --elev: #2B2721;
+      --label: #F8F5EE;
+      --label2: rgba(248,245,238,0.64);
+      --label3: rgba(248,245,238,0.42);
+      --sep: rgba(248,245,238,0.14);
+      --accent: #86B6DA;
+      --accent-deep: #B7D6EF;
+      --accent-tint: rgba(134,182,218,0.14);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #201D18;
+    --elev: #2B2721;
+    --label: #F8F5EE;
+    --label2: rgba(248,245,238,0.64);
+    --label3: rgba(248,245,238,0.42);
+    --sep: rgba(248,245,238,0.14);
+    --accent: #86B6DA;
+    --accent-deep: #B7D6EF;
+    --accent-tint: rgba(134,182,218,0.14);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--label);
+    font-family: "Noto Sans TC", -apple-system, "PingFang TC", "Heiti TC", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 72px 28px 120px;
+  }
+  .mark {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 48px;
+  }
+  .mark .glyph {
+    width: 40px; height: 40px;
+    border-radius: 11px;
+    flex: none;
+    display: block;
+  }
+  .mark .name {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: 0.02em;
+  }
+  h1 {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 700;
+    font-size: clamp(30px, 5vw, 40px);
+    line-height: 1.3;
+    text-wrap: balance;
+    margin: 0 0 12px;
+  }
+  .sub {
+    font-size: 17px;
+    color: var(--label2);
+    margin: 0 0 52px;
+  }
+  .contact-card {
+    background: var(--accent-tint);
+    border-left: 3px solid var(--accent);
+    border-radius: 14px;
+    padding: 26px 28px;
+    margin-bottom: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 16px;
+  }
+  .contact-card .label {
+    font-size: 13px;
+    color: var(--label3);
+    letter-spacing: 0.04em;
+    margin-bottom: 4px;
+  }
+  .contact-card .email {
+    font-family: "Noto Serif TC", serif;
+    font-size: 20px;
+    font-weight: 600;
+  }
+  .contact-card a {
+    color: var(--label);
+    text-decoration: none;
+  }
+  .contact-card a:hover, .contact-card a:focus-visible { text-decoration: underline; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--accent);
+    color: #FDFBF7;
+    font-weight: 600;
+    font-size: 14.5px;
+    padding: 12px 20px;
+    border-radius: 10px;
+    text-decoration: none;
+    flex: none;
+  }
+  .btn:hover, .btn:focus-visible { background: var(--accent-deep); }
+  .btn:focus-visible { outline: 2px solid var(--accent-deep); outline-offset: 2px; }
+
+  h2 {
+    font-family: "Noto Serif TC", serif;
+    font-weight: 600;
+    font-size: 21px;
+    margin: 0 0 6px;
+  }
+  .faq { margin: 0 0 36px; }
+  .faq + .faq { padding-top: 28px; border-top: 1px solid var(--sep); }
+  .faq p { margin: 10px 0 0; color: var(--label2); font-size: 15.5px; }
+  strong { color: var(--label); font-weight: 600; }
+
+  footer {
+    margin-top: 56px;
+    padding-top: 24px;
+    border-top: 1px solid var(--sep);
+    font-size: 13px;
+    color: var(--label3);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer a { color: var(--label3); }
+  @media (max-width: 480px) {
+    .wrap { padding: 48px 20px 80px; }
+    .contact-card { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+  <div class="mark">
+    <img class="glyph" src="../assets/icon.png" alt="牙計" width="40" height="40">
+    <div class="name">牙計</div>
+  </div>
+
+  <h1>需要幫忙嗎？</h1>
+  <p class="sub">配戴時間記不清楚、通知沒有照時間發送，或是任何使用上的問題，寫信給我們就對了。</p>
+
+  <div class="contact-card">
+    <div>
+      <div class="label">直接聯絡開發者</div>
+      <a class="email" href="mailto:dev@mochiloft.com">dev@mochiloft.com</a>
+    </div>
+    <a class="btn" href="mailto:dev@mochiloft.com">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="m4 6 8 7 8-7"/></svg>
+      寫信給我們
+    </a>
+  </div>
+
+  <div class="faq">
+    <h2>牙計需要帳號嗎？</h2>
+    <p>不需要。打開 App、填入目前配戴的副數與起始日期就能開始使用，沒有註冊、登入這些步驟。</p>
+  </div>
+
+  <div class="faq">
+    <h2>我的資料存在哪裡？</h2>
+    <p>只存在你自己的裝置，以及你自己的 iCloud 私有資料庫（透過 CloudKit 同步到你的其他裝置）。我們沒有伺服器，也看不到任何使用者的資料。詳細說明在<a href="../privacy/" style="color:var(--accent);">隱私權政策</a>裡。</p>
+  </div>
+
+  <div class="faq">
+    <h2>通知沒有準時發送怎麼辦？</h2>
+    <p>先確認 iPhone「設定 → 牙計 → 通知」裡的通知權限有開啟。如果權限正常但還是沒收到，來信附上大概的情況（例如換副提醒還是脫下超時提醒），我們會盡快回覆。</p>
+  </div>
+
+  <div class="faq">
+    <h2>Widget 或鎖定畫面沒有更新？</h2>
+    <p>試著在主畫面手動移除再重新加入一次 widget。如果問題持續，來信告訴我們你的裝置型號跟 iOS 版本，方便排查。</p>
+  </div>
+
+  <div class="faq">
+    <h2>發現 Bug 或有功能建議？</h2>
+    <p>非常歡迎——直接寫信描述你遇到的狀況，或是你希望牙計能多做到什麼，我們都會看。</p>
+  </div>
+
+  <footer>
+    <span>© 2026 loft mochi</span>
+    <span>牙計 AlignerTime</span>
+  </footer>
+</div>
+
+</body>
+</html>
